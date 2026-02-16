@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vision Planner Pro Final</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="successMessage" class="modal-overlay">
+        <div class="modal-box success-box">
+            <i class="fa-solid fa-trophy icon-glow"></i>
+            <h2 id="msgTitle"></h2>
+            <p id="msgBody"></p>
+        </div>
+    </div>
+
+    <div id="confirmModal" class="modal-overlay">
+        <div class="modal-box confirm-box">
+            <i class="fa-solid fa-triangle-exclamation warn-icon"></i>
+            <p id="confirmText"></p>
+            <div class="modal-buttons">
+                <button id="confirmYes" class="btn-action btn-danger">Evet</button>
+                <button id="confirmNo" class="btn-action btn-secondary">İptal</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="infoModal" class="modal-overlay">
+        <div class="modal-box info-box">
+            <i class="fa-solid fa-circle-question info-icon"></i>
+            <p id="infoDesc"></p>
+            <button onclick="closeInfo()" class="btn-action btn-secondary">Kapat</button>
+        </div>
+    </div>
+
+    <div class="glass-container">
+        
+        <header class="header-section">
+            <div class="header-top">
+    <h1>Vision <span>Planner</span></h1>
+    
+    <div class="actions-group">
+        <i class="fa-solid fa-circle-question help-icon" onclick="openInfo()"></i>
+        
+        <div class="lang-wrapper">
+            <div class="lang-current" id="langToggle">
+                <i class="fa-solid fa-globe"></i> <span id="currentLangText">TR</span>
+            </div>
+            <div id="langMenu" class="lang-dropdown">
+                <div class="lang-option" onclick="changeLang('tr')"><img src="https://flagcdn.com/w20/tr.png"> TR</div>
+                <div class="lang-option" onclick="changeLang('tkm')"><img src="https://flagcdn.com/w20/tm.png"> TKM</div>
+                <div class="lang-option" onclick="changeLang('en')"><img src="https://flagcdn.com/w20/us.png"> EN</div>
+                <div class="lang-option" onclick="changeLang('ru')"><img src="https://flagcdn.com/w20/ru.png"> RU</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+            <form id="taskForm" class="top-form">
+                <div class="input-row">
+                    <input type="text" id="taskInput" required placeholder="...">
+                    <input type="time" id="taskTime" required>
+                </div>
+                <button type="submit" class="add-btn">
+                    <i class="fa-solid fa-plus"></i> <span id="btnAddText">Ekle</span>
+                </button>
+            </form>
+
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span id="txtProgress">İlerleme</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="filter-area">
+                <button class="filter-btn active all" id="btnAll" onclick="setFilter('all')">Tümü</button>
+                <button class="filter-btn pending" id="btnPending" onclick="setFilter('pending')">Bekleyen</button>
+                <button class="filter-btn completed" id="btnCompleted" onclick="setFilter('completed')">Biten</button>
+            </div>
+        </header>
+
+        <div class="list-container">
+            <ul id="taskList" class="task-list"></ul>
+            <div id="emptyMsg" class="empty-state">
+                <i class="fa-regular fa-clipboard"></i>
+                <p id="txtEmpty">Listeniz boş.</p>
+            </div>
+        </div>
+
+        <div class="footer-section">
+            <button onclick="askClearAll()" class="clear-btn" id="clearBtnMain">
+                <i class="fa-solid fa-trash"></i> <span id="txtClear">Tümünü Sil</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
